@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBookStore</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="SmartBookStore home">
+        <span class="brand-mark">SB</span>
+        <span>SmartBookStore</span>
+      </a>
+      <div class="nav-links">
+        <a href="#books">Books</a>
+        <a href="#recommendations">Recommended</a>
+        <a href="about.html">About</a>
+        <button class="cart-button" id="cartButton" type="button" aria-label="Open shopping cart">
+          Cart
+          <span id="cartCount">0</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Responsive book discovery app</p>
+        <h1>Find better books faster.</h1>
+        <p class="hero-copy">
+          Search live book data, filter by genre, sort instantly, and browse curated recommendations in one clean interface.
+        </p>
+        <form class="hero-search" id="heroSearchForm">
+          <label class="sr-only" for="heroSearchInput">Search books</label>
+          <input id="heroSearchInput" type="search" placeholder="Search title, author, or topic">
+          <button type="submit">Search</button>
+        </form>
+      </div>
+      <div class="hero-panel" aria-label="Featured bookstore preview">
+        <div class="shelf-card shelf-card-large">
+          <span>Featured</span>
+          <strong>The Midnight Library</strong>
+          <small>Matt Haig</small>
+        </div>
+        <div class="mini-shelf">
+          <span class="book-spine spine-green"></span>
+          <span class="book-spine spine-coral"></span>
+          <span class="book-spine spine-blue"></span>
+          <span class="book-spine spine-yellow"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="popular-home" aria-labelledby="popularCategoriesTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Quick browse</p>
+          <h2 id="popularCategoriesTitle">Popular Categories</h2>
+        </div>
+        <p class="result-count">Tap a category to jump straight into Books.</p>
+      </div>
+      <div class="popular-category-grid" id="popularCategoryGrid"></div>
+    </section>
+
+    <section class="section-shell" id="books">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Explore catalogue</p>
+          <h2>Book Categories</h2>
+        </div>
+        <p id="resultCount" class="result-count">Loading books...</p>
+      </div>
+
+      <div class="category-chips" id="categoryChips" aria-label="Choose book category"></div>
+
+      <label class="sr-only" for="categoryFilter">Category</label>
+      <select class="sr-only" id="categoryFilter">
+        <option value="all">All categories</option>
+      </select>
+
+      <div class="status" id="statusMessage" role="status"></div>
+
+      <div class="category-overview" id="categoryOverview" aria-live="polite"></div>
+
+      <div class="active-category-panel" id="activeCategoryPanel" hidden>
+        <div class="category-hero-card">
+          <div>
+            <p class="eyebrow">Selected category</p>
+            <h2 id="activeCategoryTitle">Category</h2>
+            <p id="activeCategorySummary">Browse trending and related books.</p>
+          </div>
+          <button class="secondary-button" id="clearCategoryButton" type="button">View All Categories</button>
+        </div>
+
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">Trending now</p>
+            <h2>Trending in this category</h2>
+          </div>
+        </div>
+        <div class="trending-grid" id="trendingGrid"></div>
+
+        <div class="visual-filter-panel" id="advancedFilters" aria-label="Book filters">
+          <div class="filter-header">
+            <div>
+              <p class="eyebrow">Refine results</p>
+              <h2>Filters</h2>
+            </div>
+          </div>
+
+          <div class="controls">
+            <div class="field">
+              <label for="searchInput">Search</label>
+              <input id="searchInput" type="search" placeholder="Title, author, genre">
+            </div>
+            <div class="field">
+              <label for="sortSelect">Sort by</label>
+              <select id="sortSelect">
+                <option value="recommended">Recommended</option>
+                <option value="title">Title A-Z</option>
+                <option value="priceLow">Price low to high</option>
+                <option value="priceHigh">Price high to low</option>
+                <option value="rating">Highest rating</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="priceFilter">Price</label>
+              <select id="priceFilter">
+                <option value="all">Any price</option>
+                <option value="under40">Under RM 40</option>
+                <option value="40to70">RM 40 - RM 70</option>
+                <option value="over70">Over RM 70</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="ratingFilter">Rating</label>
+              <select id="ratingFilter">
+                <option value="all">Any rating</option>
+                <option value="4.5">4.5+ stars</option>
+                <option value="4.7">4.7+ stars</option>
+                <option value="4.9">4.9+ stars</option>
+              </select>
+            </div>
+            <button class="secondary-button" id="apiButton" type="button">Load API Books</button>
+          </div>
+        </div>
+
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">Browse books</p>
+            <h2>All matching books</h2>
+          </div>
+        </div>
+        <div class="book-grid" id="bookGrid" aria-live="polite"></div>
+      </div>
+
+      <div class="api-load-row">
+        <button class="secondary-button" id="apiButtonFallback" type="button">Load More From API</button>
+      </div>
+    </section>
+
+    <section class="recommendations" id="recommendations">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Smart picks</p>
+          <h2>Recommended</h2>
+        </div>
+      </div>
+      <div class="recommendation-grid" id="recommendationGrid"></div>
+    </section>
+
+    <section class="about-band" id="about">
+      <div>
+        <p class="eyebrow">Project purpose</p>
+        <h2>Built with HTML, CSS, JavaScript, AJAX, JSON, and Open Library API.</h2>
+      </div>
+      <div class="about-summary">
+        <p>
+          SmartBookStore helps users discover books through dynamic searching, category filtering, sorting, responsive layouts, and live API data without refreshing the page.
+        </p>
+        <a class="secondary-button about-link" href="about.html">Meet the Developers</a>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="bookDialog" class="book-dialog">
+    <button class="dialog-close" id="dialogClose" aria-label="Close book details">&times;</button>
+    <div id="dialogContent"></div>
+  </dialog>
+
+  <dialog id="cartDialog" class="book-dialog cart-dialog">
+    <button class="dialog-close" id="cartDialogClose" aria-label="Close cart">&times;</button>
+    <div class="cart-layout">
+      <div>
+        <p class="eyebrow">Shopping cart</p>
+        <h2>Your Cart</h2>
+      </div>
+      <div id="cartItems" class="cart-items"></div>
+      <div class="cart-summary">
+        <div>
+          <span>Total</span>
+          <strong id="cartTotal">RM 0.00</strong>
+        </div>
+        <button class="checkout-button" id="checkoutButton" type="button">Proceed to Checkout</button>
+      </div>
+      <p class="checkout-message" id="checkoutMessage" role="status"></p>
+    </div>
+  </dialog>
+
+  <footer class="site-footer">
+    <p>SmartBookStore Web Development Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
